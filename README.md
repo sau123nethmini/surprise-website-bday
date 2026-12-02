@@ -3,7 +3,6 @@
 An animated, interactive **surprise website** for birthdays, anniversaries and other special days.
 It's styled like a cute retro browser window, with a vinyl record that plays *your song*, a gift to unwrap, a letter that types itself and a folder full of memories.
 
-![Surprise website screens](screenshots/preview.jpg)
 
 🔗 **Live demo:** https://sau123nethmini.github.io/surprise-website-bday/
 
