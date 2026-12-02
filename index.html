@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A little surprise for you ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- floating background stickers -->
+  <div class="bg-deco" aria-hidden="true">
+    <span class="bg-star s1">★</span><span class="bg-star s2">✦</span><span class="bg-star s3">★</span>
+    <span class="bg-heart h1">♥</span><span class="bg-heart h2">♥</span><span class="bg-star s4">✦</span>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <audio id="song" loop preload="auto"></audio>
+
+  <!-- ================= RETRO WINDOW ================= -->
+  <div class="window" id="window">
+    <div class="win-bar">
+      <span class="win-heart">♡</span>
+      <div class="win-nav"><span>‹</span><span>›</span><span>⌕</span></div>
+      <div class="win-address" id="winAddress">www.a-surprise-for-you.love</div>
+      <button class="win-close" id="winClose" aria-label="Back to start">✕</button>
+    </div>
+
+    <div class="win-body">
+
+      <!-- ===== 1. HOME ===== -->
+      <section class="screen active" id="home">
+        <span class="mini-heart mh1">♥</span><span class="mini-heart mh2">♥</span>
+        <span class="mini-heart mh3">♥</span><span class="sparkle sp1">✦</span>
+        <h1 class="home-title">
+          <span class="t-script" data-bind="titleScript"></span>
+          <span class="t-big" data-bind="titleBig"></span>
+        </h1>
+        <div class="home-art" id="homeArt"></div>
+        <p class="home-hint">tap "start" to open your surprise</p>
+        <button class="btn-start" data-go="first">START<small>surprise</small></button>
+        <div class="home-bouquet" id="homeBouquet"></div>
+      </section>
+
+      <!-- ===== 2. FIRST PICTURE (scrapbook) ===== -->
+      <section class="screen" id="first">
+        <div class="scrap">
+          <div class="scrap-top"><span class="scrap-word" data-bind="scrapWord"></span></div>
+          <span class="tag" data-bind="firstLabel"></span>
+          <div class="scrap-star">★</div>
+          <figure class="pola p1"><span class="tape"></span><img data-photo="0" alt=""></figure>
+          <figure class="pola p2"><span class="tape"></span><img data-photo="1" alt=""></figure>
+          <figure class="pola p3"><span class="tape"></span><img data-photo="2" alt=""></figure>
+          <div class="plane" id="plane"></div>
+          <p class="scrap-note" data-bind="firstNote"></p>
+          <button class="btn-pill btn-next" data-go="menu">NEXT</button>
+        </div>
+      </section>
+
+      <!-- ===== 3. MENU (photo + camera + vinyl) ===== -->
+      <section class="screen" id="menu">
+        <div class="menu-left">
+          <figure class="menu-photo"><img data-photo="3" alt=""></figure>
+          <button class="camera" id="camera" aria-label="Take a picture"></button>
+          <nav class="menu-buttons">
+            <button class="btn-pill" data-go="gift">GIFT FOR YOU</button>
+            <button class="btn-pill" data-go="letter">MY LETTER TO YOU</button>
+            <button class="btn-pill" data-go="memories">MEMORIES</button>
+          </nav>
+        </div>
+        <div class="menu-right">
+          <p class="disc-label">CLICK THE DISC TO PLAY OUR SONG</p>
+          <div class="turntable">
+            <button class="vinyl" id="vinyl" aria-label="Play our song">
+              <span class="vinyl-label"><span data-bind="songTitle"></span></span>
+            </button>
+            <div class="tonearm" id="tonearm"></div>
+          </div>
+          <p class="now-playing" id="nowPlaying">♪ <span data-bind="songTitle"></span> ♪</p>
+        </div>
+      </section>
+
+      <!-- ===== 4. GIFT ===== -->
+      <section class="screen" id="gift">
+        <h2 class="banner">SURPRISE!</h2>
+        <p class="gift-hint" id="giftHint">tap the gift box ♡</p>
+        <div class="gift-stage">
+          <div class="gift-item bouquet" id="giftBouquet"></div>
+          <div class="gift-item cake" id="giftCake" title="Tap the candle"></div>
+          <button class="gift-item giftbox" id="giftBox" aria-label="Open gift"></button>
+        </div>
+        <p class="gift-wish" id="giftWish" data-bind="giftWish"></p>
+        <button class="btn-pill btn-back" data-go="menu">back</button>
+      </section>
+
+      <!-- ===== 5. LETTER ===== -->
+      <section class="screen" id="letter">
+        <div class="env-wrap" id="envWrap">
+          <div class="env">
+            <div class="env-inside"></div>
+            <div class="env-card"><span>MY LETTER<br>FOR YOU</span></div>
+            <div class="env-pocket"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">♥</div>
+          </div>
+          <div class="side-hearts"><span>♥</span><span>♥</span></div>
+        </div>
+        <div class="paper" id="paper">
+          <span class="pin"></span>
+          <p class="paper-text" id="paperText"></p>
+          <p class="paper-sign">— <span data-bind="from"></span></p>
+        </div>
+        <button class="btn-pill btn-back" id="letterBtn">tap to open</button>
+      </section>
+
+      <!-- ===== 6. MEMORIES FOLDER ===== -->
+      <section class="screen" id="memories">
+        <div class="folder">
+          <div class="folder-scallop"></div>
+          <div class="icons">
+            <button class="icon" data-go="photos"><span class="ic ic-folder"></span><small>photos</small></button>
+            <button class="icon" data-go="reasons"><span class="ic ic-heart"></span><small>reasons</small></button>
+            <button class="icon" data-go="coupons"><span class="ic ic-ticket"></span><small>coupons</small></button>
+          </div>
+          <span class="tag">click each icon</span>
+        </div>
+        <button class="btn-pill btn-back" data-go="menu">back</button>
+      </section>
+
+      <!-- ===== 6a. PHOTO CAROUSEL ===== -->
+      <section class="screen dark" id="photos">
+        <span class="tag tag-light">OUR MEMORIES</span>
+        <div class="carousel" id="carousel"></div>
+        <p class="caption" id="caption"></p>
+        <div class="car-nav">
+          <button class="round" id="prevPhoto" aria-label="Previous">‹</button>
+          <button class="round" id="nextPhoto" aria-label="Next">›</button>
+        </div>
+        <button class="btn-pill btn-back" data-go="memories">back</button>
+      </section>
+
+      <!-- ===== 6b. REASONS ===== -->
+      <section class="screen dark" id="reasons">
+        <div class="torn">
+          <span class="tag" data-bind="reasonsTitle"></span>
+          <ul class="reason-list" id="reasonList"></ul>
+        </div>
+        <figure class="reason-photo"><span class="tape tape-wide"></span><img data-photo="4" alt=""><span class="big-heart">♥</span></figure>
+        <button class="btn-pill btn-back" data-go="memories">back</button>
+      </section>
+
+      <!-- ===== 6c. COUPONS ===== -->
+      <section class="screen" id="coupons">
+        <span class="tag">tap a coupon to reveal it</span>
+        <div class="coupon-grid" id="couponGrid"></div>
+        <button class="btn-pill btn-back" data-go="memories">back</button>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="flash" id="flash"></div>
+  <script src="art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
